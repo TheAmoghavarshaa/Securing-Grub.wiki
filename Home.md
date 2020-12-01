@@ -8,4 +8,12 @@ Before starting, get root access on your system. If you are using debian based s
 
 # 2. Create password for your Grub.
 
-You can also create password in plaintext, but, we'll create an encrypted password for better security. Type `grub-mkpasswd-pbkdf2`, it'll ask you to enter a password, confirm the password and it'll create a long string of text, copy the password from `grub` to the end of the string.
+You can also create password in plaintext, but, we'll create an encrypted password for better security. Type `grub-mkpasswd-pbkdf2`, it'll ask you to enter a password, confirm the password and it'll create a long string of text, copy the text from `grub` to the end of the string(check the screenshots for visual clarity).
+
+# 3. 40_custom
+
+Now navigate to /etc/grub.d using `cd /etc/grub.d`, open `40_custom` file. Add the following.
+```c
+set superusers="Hack" ##You can set any user name
+password_pbkdf2 Hack <paste the password string that you created using grub-mkpasswd-pbkdf2>
+```
